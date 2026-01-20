@@ -1,0 +1,165 @@
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+.scene {
+    width: 200px; /* Width of the rectangle */
+    height: 150px; /* Height of the rectangle */
+    perspective: 800px; /* Key to 3D effect: distance from viewer to the Z-plane */
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d; /* Ensures children are positioned in 3D space */
+    animation: rotate 8s infinite linear; /* Infinite linear rotation animation */
+}
+
+@keyframes rotate {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); } /* Rotates 360 degrees around the Y-axis */
+}
+
+.cube__face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ccc;
+    background-color: white;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.cube__face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures images cover the entire face */
+}
+
+/* Positioning each face in 3D space */
+.cube__face--front {
+    transform: translateZ(100px); /* Moves face forward half the width of the cube */
+}
+
+.cube__face--back {
+    transform: rotateY(180deg) translateZ(100px); /* Rotates 180deg then moves forward (effectively backward) */
+}
+
+.cube__face--right {
+    transform: rotateY(90deg) translateZ(100px); /* Rotates 90deg right then moves forward */
+}
+
+.cube__face--left {
+    transform: rotateY(-90deg) translateZ(100px); /* Rotates 90deg left then moves forward */
+}
+
+
+
+
+
+
+..range-slider {
+    position: absolute;
+    height: 50px;
+    padding: 0 15px; /* Adds space for the handles at min/max ends */
+}
+
+input[type="range"] {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(50% - 30px); /* Adjust width to fit container padding */
+    pointer-events: none; /* Allows pointer events to pass through the inputs to the track */
+    -webkit-appearance: none;
+    background: none;
+}
+
+/* Basic styling for range handles (cross-browser compatibility needed) */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #007bff;
+    cursor: pointer;
+    border-radius: 50%;
+    pointer-events: all; /* Re-enable pointer events for the handle itself */
+}
+
+.slider-track {
+    width: calc(50% - 20px); /* Matches input width */
+    height: 5px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ddd; /* The full range background */
+    border-radius: 5px;
+    margin: 0 15px; /* Matches input padding offset */
+}
+
+.value-display {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.2em;
+}
+
+
+
+
+
+
+body { margin: 0; padding: 0;  }
+
+.spotlight-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    cursor: none; 
+}
+
+.base-image {
+    width: 50%;
+    height: 500%;
+    object-fit: cover;
+}
+
+.spotlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicks to pass through */
+    
+    /* Creates the white, translucent, blurred spotlight */
+    background-color: rgba(0, 0, 0, 0.85); /* Dark background */
+    
+    
+    --spotlight-size: 150px;
+    --x: 50%;
+    --y: 50%;
+    
+    -webkit-mask-image: radial-gradient(
+        circle at var(--x) var(--y),
+        rgba(255, 255, 255, 0.8) 0px,  /* White, slightly translucent */
+        rgba(255, 255, 255, 0.3) calc(var(--spotlight-size) / 2), /* Blur edge */
+        transparent calc(var(--spotlight-size) / 1.5)
+    );
+    mask-image: radial-gradient(
+        circle at var(--x) var(--y),
+        rgba(255, 255, 255, 0.8) 0px,
+        rgba(255, 255, 255, 0.3) calc(var(--spotlight-size) / 2),
+        transparent calc(var(--spotlight-size) / 1.5)
+    );
+}
